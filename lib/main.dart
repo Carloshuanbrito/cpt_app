@@ -1,9 +1,8 @@
-import 'dart:ui'; // Para ImageFilter.blur
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
-import 'dart:math' as math; // Para animações circulares
-
+import 'dart:math' as math;
 import 'core/api_client.dart';
 import 'features/home/home_page.dart';
 import 'features/usuario/usuario_cadastro_page.dart';
@@ -22,8 +21,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         brightness: Brightness.dark,
-        scaffoldBackgroundColor: const Color(0xFF020510), // Preto Azulado Profundo
-        primaryColor: const Color(0xFF00E5FF), // Ciano Neon
+        scaffoldBackgroundColor: const Color(0xFF020510),
+        primaryColor: const Color(0xFF00E5FF),
         useMaterial3: true,
         fontFamily: 'Roboto',
       ),
@@ -45,17 +44,15 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
   final _loginController = TextEditingController(); 
   final _senhaController = TextEditingController();
 
-  // Cores de Luz (Neon Esportivo)
   final Color _cyanLight = const Color(0xFF00E5FF);
   final Color _purpleLight = const Color(0xFFD500F9);
   final Color _blueLight = const Color(0xFF2979FF);
 
-  // Controladores de Animação
   late AnimationController _lightsController;
   late AnimationController _entryController;
   late Animation<double> _fadeAnim;
   late Animation<Offset> _slideAnim;
-  late AnimationController _bouncingIconController; // Animação de "quique" da bola
+  late AnimationController _bouncingIconController;
 
   bool _obscurePassword = true;
   bool _isLoading = false;
@@ -91,7 +88,6 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
 
     _entryController.forward();
 
-    // 3. Animação da Bola de Vôlei (Movimento suave vertical)
     _bouncingIconController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1500),
